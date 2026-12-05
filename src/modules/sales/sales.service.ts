@@ -163,6 +163,9 @@ export const SalesService = {
       discount: Number(sale.discount),
       totalAmount: Number(sale.totalAmount),
       paymentMethod: sale.paymentMethod,
+      amountPaid: Number(sale.amountPaid),
+      changeDue: Number(sale.changeDue),
+      notes: sale.notes,
     };
   },
 
