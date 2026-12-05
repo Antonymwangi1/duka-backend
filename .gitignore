@@ -15,3 +15,5 @@ dist
 
 # Prisma
 prisma/migrations/dev.db
+
+.feat.md
