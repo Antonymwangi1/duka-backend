@@ -76,6 +76,18 @@ export const SalesService = {
     const discountAmount = (subtotal * data.discount) / 100;
     const totalAmount = subtotal - discountAmount;
 
+    // calculate change if payment method is cash
+    if (data.paymentMethod === "CASH") {
+      if (data.amountPaid === undefined) {
+        throw new Error("AMOUNT_PAID_REQUIRED_FOR_CASH_PAYMENT");
+      }
+      if (data.amountPaid < totalAmount) {
+        throw new Error("INSUFFICIENT_AMOUNT_PAID");
+      }
+    }
+
+    const changeDue = data.amountPaid ? data.amountPaid - totalAmount : 0;
+
     // create the sale
     const sale = await SalesRepository.createSale({
       shopId,
@@ -84,6 +96,8 @@ export const SalesService = {
       subtotal,
       discount: discountAmount,
       totalAmount,
+      amountPaid: data.amountPaid,
+      changeDue,
       notes: data.notes,
       items: saleItems,
     });

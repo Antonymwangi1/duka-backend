@@ -26,6 +26,11 @@ export const CreateSaleSchema = z.object({
     .max(100, "Discount cannot exceed 100 percent")
     .default(0),
 
+  amountPaid: z
+    .number()
+    .min(0, "Amount paid cannot be negative")
+    .optional(),
+
   notes: z
     .string()
     .max(500, "Notes must not exceed 500 characters")

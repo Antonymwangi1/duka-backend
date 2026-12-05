@@ -100,6 +100,14 @@ export const handleError = (res: Response, error: unknown) => {
         return res.status(400).json({
           message: "Reversal quantity cannot exceed original sale quantity",
         });
+      case "AMOUNT_PAID_REQUIRED_FOR_CASH_PAYMENT":
+        return res.status(400).json({
+          message: "Amount paid is required for cash payments",
+        });
+      case "INSUFFICIENT_AMOUNT_PAID":
+        return res.status(400).json({
+          message: "Amount paid is less than the total amount due",
+        });
       default:
         console.error("Unhandled error:", error);
         return res.status(500).json({

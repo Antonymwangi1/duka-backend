@@ -10,6 +10,8 @@ interface CreateSaleData {
   subtotal: number;
   discount: number;
   totalAmount: number;
+  amountPaid?: number;
+  changeDue?: number;
   notes?: string;
   items: {
     productId: string;
@@ -65,6 +67,8 @@ export const SalesRepository = {
           subtotal: data.subtotal,
           discount: data.discount,
           totalAmount: data.totalAmount,
+          amountPaid: data.amountPaid ?? 0,
+          changeDue: data.changeDue ?? 0,
           notes: data.notes,
           saleItems: {
             create: data.items.map((item) => ({
