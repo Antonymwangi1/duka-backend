@@ -92,7 +92,6 @@ router.post(
 router.get(
   "/shops",
   authenticate,
-  authorise("OWNER"),
   AuthController.getMyShops,
 );
 

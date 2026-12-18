@@ -114,7 +114,7 @@ export const ProductsRepository = {
 
     const [products, total] = await prisma.$transaction([
       prisma.product.findMany({
-        where: { shopId, isActive: true },
+        where: { shopId, isActive: true },   
         include: {
           category: {
             select: { id: true, name: true },
