@@ -12,6 +12,9 @@ import {
 import { AuthenticatedRequest } from "@custom-types/index";
 import { handleError, handleZodError } from "@lib/handleError";
 import { resolve } from "node:dns";
+import { prisma } from "@lib/prisma";
+import { AuthRepository } from "./auth.repository";
+import { Shop } from "@prisma/client";
 
 // COOKIE CONFIG
 const REFRESH_TOKEN_COOKIE = "refresh_token";
@@ -103,6 +106,8 @@ export const AuthController = {
       // call service
       const result = await AuthService.login(body);
 
+      console.log("Login result:", result);
+
       // set refresh token in http only cookie
       res.cookie(REFRESH_TOKEN_COOKIE, result.refreshToken, cookieOptions);
 
@@ -122,7 +127,7 @@ export const AuthController = {
   },
 
   // LOGOUT
-  logout: async (req: Request, res: Response) => {
+  logout: async (req: AuthenticatedRequest, res: Response) => {
     try {
       // Clear the refresh token cookie
       res.clearCookie(REFRESH_TOKEN_COOKIE, {
@@ -209,9 +214,15 @@ export const AuthController = {
 
   getMyShops: async (req: AuthenticatedRequest, res: Response) => {
     try {
-      const shops = await AuthService.getMyShops(req.user!.userId);
+      const { userId, role, shopId } = req.user!;
 
-      return res.status(200).json({ shops });
+      if (role === "OWNER") {
+        const shops = await AuthRepository.findShopsByOwnerId(userId);
+        return res.status(200).json({ shops });
+      }
+
+      const shop = shopId ? await AuthRepository.findShopById(shopId) : null;
+      return res.status(200).json({ shops: shop ? [shop] : [] });
     } catch (error) {
       return handleError(res, error);
     }

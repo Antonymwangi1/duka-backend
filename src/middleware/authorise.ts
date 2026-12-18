@@ -7,7 +7,7 @@ export const authorise = (...roles: Role[]) => {
       return res.status(401).json({ message: "Unauthorised" });
     }
 
-    if (!roles.includes(req.user.role)) {
+    if (!roles.includes(req.user?.role)) {
       return res.status(403).json({ message: "Forbidden" });
     }
 

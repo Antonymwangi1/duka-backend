@@ -21,10 +21,7 @@ export const ProductsController = {
 
       const shopId = getShopId(req);
 
-      const category = await ProductsService.createCategory(
-        shopId,
-        body,
-      );
+      const category = await ProductsService.createCategory(shopId, body);
 
       return res.status(201).json({
         message: "Category created successfully",
@@ -68,10 +65,7 @@ export const ProductsController = {
       const body = CreateProductSchema.parse(req.body);
 
       const shopId = getShopId(req);
-      const product = await ProductsService.createProduct(
-        shopId,
-        body,
-      );
+      const product = await ProductsService.createProduct(shopId, body);
 
       return res.status(201).json({
         message: "Product created successfully",
@@ -93,6 +87,10 @@ export const ProductsController = {
         page,
         limit,
       );
+
+      console.log("req.user:", req.user);
+      console.log("query shopId:", req.query.shopId);
+      console.log("resolved shopId:", getShopId(req));
 
       return res.status(200).json(result);
     } catch (error) {
